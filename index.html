@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricMaster | Premium Cricket Management</title>
+    <meta name="description" content="Manage tournaments, teams, and players with our premium stadium-inspired dashboard.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="stadium-dark">
+    <div id="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="trophy" class="logo-icon"></i>
+                <span>CricMaster</span>
+                <button class="menu-toggle mobile-close" id="close-sidebar" style="margin-left: auto; display: none;">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <nav>
+                <button class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-item" data-view="tournaments">
+                    <i data-lucide="award"></i> Tournaments
+                </button>
+                <button class="nav-item" data-view="teams">
+                    <i data-lucide="users"></i> Teams & Players
+                </button>
+                <button class="nav-item" data-view="matches">
+                    <i data-lucide="swords"></i> Match Center
+                </button>
+                <button class="nav-item" data-view="stats">
+                    <i data-lucide="bar-chart-3"></i> Statistics
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div class="user-info">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role">Tournament Director</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="content">
+            <header class="top-bar">
+                <button class="menu-toggle" id="open-sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search players, matches, teams...">
+                </div>
+                <div class="top-actions">
+                    <button class="icon-btn"><i data-lucide="bell"></i></button>
+                    <button class="icon-btn"><i data-lucide="settings"></i></button>
+                    <button class="primary-btn">
+                        <i data-lucide="plus"></i> New Match
+                    </button>
+                </div>
+            </header>
+            
+            <div id="view-container">
+                <!-- Views will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <style>
+        @media (max-width: 768px) {
+            .mobile-close { display: flex !important; }
+        }
+    </style>
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
